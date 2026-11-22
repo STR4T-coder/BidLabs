@@ -65,19 +65,19 @@ export default function AppShell() {
   const selectedSection = drafts.find((d) => d.id === selectedSectionId);
 
   return (
-    <div className="flex min-h-[640px] flex-col rounded-xl border border-paper-200 bg-white shadow-lift overflow-hidden">
+    <div className="flex min-h-[560px] flex-col rounded-xl border border-paper-200 bg-white shadow-lift overflow-hidden">
       {/* Top bar */}
-      <div className="flex items-center justify-between border-b border-paper-200 bg-paper-50 px-5 py-3">
+      <div className="flex flex-col gap-2 border-b border-paper-200 bg-paper-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           <span className="font-display text-lg font-semibold text-ink-800">BidPilot</span>
           <span className="text-xs font-medium text-slate-400">/ workspace</span>
         </div>
-        <div className="flex items-center gap-3">
-          <label className="text-xs font-medium text-slate-500">Active RFP</label>
+        <div className="flex items-center gap-2">
+          <label className="shrink-0 text-xs font-medium text-slate-500">Active RFP</label>
           <select
             value={selectedRfpId}
             onChange={(e) => setSelectedRfpId(e.target.value)}
-            className="input !w-auto !py-1.5 text-xs"
+            className="input !w-full !py-1.5 text-xs sm:!w-auto"
           >
             {rfps.map((r) => (
               <option key={r.id} value={r.id}>
@@ -90,7 +90,7 @@ export default function AppShell() {
 
       <div className="flex flex-1 min-h-0">
         {/* Sidebar */}
-        <nav className="hidden w-48 shrink-0 border-r border-paper-200 bg-paper-50 p-3 md:block">
+        <nav className="hidden w-44 shrink-0 border-r border-paper-200 bg-paper-50 p-3 md:block">
           <ul className="space-y-1">
             {tabs.map((t) => {
               const Icon = t.icon;
@@ -135,7 +135,7 @@ export default function AppShell() {
         </div>
 
         {/* Content */}
-        <main className="flex-1 overflow-y-auto p-5">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-5">
           {activeTab === 'dashboard' && (
             <DashboardPanel rfp={selectedRfp} agency={agency} requirements={rfpRequirements} drafts={rfpDrafts} />
           )}
