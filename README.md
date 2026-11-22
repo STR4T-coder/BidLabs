@@ -37,6 +37,13 @@ npm run preview
 - `DESIGN.md` — design system documentation
 - `tailwind.config.mjs` — Tailwind theme wired to DESIGN.md
 
+## CI/CD
+GitHub Actions workflow at `.github/workflows/deploy.yml` runs type check + build on every PR/push, and deploys to Cloudflare Pages on push to `main`.
+
+Required repository secrets:
+- `CLOUDFLARE_API_TOKEN` — API token with "Cloudflare Pages: Edit" permission
+- `CLOUDFLARE_ACCOUNT_ID` — your Cloudflare account ID
+
 ## Notes
 - No backend or API keys required. All AI behavior is simulated with mock responses.
 - Drafted responses show cited references to past bids.
