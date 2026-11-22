@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/astro/Header.astro';
+import AppShell from '../components/react/AppShell';
+---
+<BaseLayout title="BidPilot Labs — Prototype" description="Interactive prototype of the BidPilot Labs workspace.">
+  <Header />
+  <main class="container-prose py-8">
+    <div class="mb-6">
+      <p class="eyebrow">Prototype</p>
+      <h1 class="mt-2 font-display text-display-md">BidPilot workspace</h1>
+      <p class="mt-2 text-slate-600">Mock data. No backend. Switch RFPs in the top bar to explore janitorial, landscaping, and IT scenarios.</p>
+    </div>
+    <AppShell client:load />
+  </main>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+const steps = [
+  { n: '01', title: 'Upload the solicitation', body: 'Drop in the RFP PDF and attachments. BidPilot reads section L, the SOW, and the evaluation criteria.' },
+  { n: '02', title: 'Extract requirements', body: 'Every "shall" becomes a tracked requirement with section number, owner, type, and due date.' },
+  { n: '03', title: 'Draft with citations', body: 'Generate section drafts pulled from your past winning bids, each paragraph linked to its source.' },
+  { n: '04', title: 'Review and submit', body: 'Route sections to reviewers, collect approvals, and export a submission-ready package.' },
+];
+---
+<section id="how" class="container-prose py-16 md:py-20">
+  <div class="max-w-2xl">
+    <p class="eyebrow">How it works</p>
+    <h2 class="mt-3 font-display text-display-md">Four steps from solicitation to submission.</h2>
+  </div>
+  <ol class="mt-10 grid gap-8 md:grid-cols-4">
+    {steps.map((s) => (
+      <li class="border-t-2 border-ink-800 pt-4">
+        <div class="font-mono text-sm font-medium text-brass-600">{s.n}</div>
+        <h3 class="mt-2 font-display text-lg font-semibold text-ink-800">{s.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">{s.body}</p>
+      </li>
+    ))}
+  </ol>
+</section>

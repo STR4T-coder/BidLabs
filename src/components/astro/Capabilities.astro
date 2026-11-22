@@ -1,0 +1,30 @@
+---
+const caps = [
+  { name: 'RFP intake & requirement extraction', produces: 'A numbered requirement list with section refs', body: 'Uploads the solicitation and attachments; pulls every "shall" into a tracked item with owner and due date.' },
+  { name: 'Compliance checklist & deadline tracking', produces: 'Live status per requirement', body: 'Filters by status, flags overdue items, and keeps the whole team on one source of truth.' },
+  { name: 'AI-assisted drafting with citations', produces: 'Section drafts linked to past bids', body: 'Drafts adapt language from your winning proposals; every paragraph shows its source bid and excerpt.' },
+  { name: 'Team collaboration & review', produces: 'Approvals and change requests per section', body: 'Reviewers comment, request changes, or approve sections; nothing ships without sign-off.' },
+];
+---
+<section class="container-prose py-16 md:py-20">
+  <div class="grid gap-10 md:grid-cols-12">
+    <div class="md:col-span-4">
+      <p class="eyebrow">Capabilities</p>
+      <h2 class="mt-3 font-display text-display-md">Everything a small bid team actually needs.</h2>
+      <p class="mt-4 text-slate-600">No generic document editor. Each feature maps to a step in the federal and state bidding process.</p>
+    </div>
+    <div class="md:col-span-8">
+      <div class="divide-y divide-paper-200 border-t border-paper-200">
+        {caps.map((c) => (
+          <div class="grid gap-2 py-5 md:grid-cols-3">
+            <div>
+              <h3 class="font-semibold text-ink-800">{c.name}</h3>
+              <div class="mt-1 text-xs font-medium text-brass-600">{c.produces}</div>
+            </div>
+            <p class="text-sm leading-relaxed text-slate-600 md:col-span-2">{c.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
